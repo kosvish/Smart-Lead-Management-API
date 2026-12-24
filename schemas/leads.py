@@ -8,7 +8,7 @@ class LeadBase(BaseModel):
 
 
 class LeadCreate(LeadBase):
-    pass
+    company_id: int
 
 
 class LeadResponse(LeadBase):

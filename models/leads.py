@@ -1,6 +1,7 @@
-from sqlalchemy.orm import Mapped, mapped_column
-
+from sqlalchemy import ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database.base import Base
+from .company import Company
 
 
 class Lead(Base):
@@ -10,3 +11,5 @@ class Lead(Base):
     email: Mapped[str] = mapped_column(unique=True)
     source: Mapped[str] = mapped_column()
     status: Mapped[str] = mapped_column()
+    company_id: Mapped[int | None] = mapped_column(ForeignKey('companies.id', ondelete='SET NULL'), nullable=True)
+    company = relationship('Company', back_populates='leads')
